@@ -1,5 +1,8 @@
-import sys
+# This file is .pyw on purpose. Flow Launcher runs ".py" entry files through generated
+# code that breaks when the install path contains an apostrophe (e.g. C:\Users\Sam's PC).
+# Any other extension is executed directly.
 import os
+import sys
 
 plugindir = os.path.abspath(os.path.dirname(__file__))
 for path in (
