@@ -75,3 +75,21 @@ def test_runs_from_install_folder_whatever_the_working_directory(tmp_path, paren
     assert response["request"] == REQUEST
     assert (install_dir / "plugin.log").exists()
     assert not (launch_dir / "plugin.log").exists()
+
+
+@pytest.mark.parametrize(
+    "main_source, missing",
+    [
+        (None, "plugin"),
+        ("import module_missing_from_lib", "module_missing_from_lib"),
+    ],
+)
+def test_missing_files_show_reinstall_message(tmp_path, main_source, missing):
+    install_dir = install(tmp_path / "AnyVideo Downloader-1.0.0", main_source)
+
+    results = launch(install_dir, tmp_path)["Result"]
+
+    assert len(results) == 1
+    assert "not fully installed" in results[0]["Title"]
+    assert f"Missing: {missing}." in results[0]["SubTitle"]
+    assert results[0]["JsonRPCAction"]["Method"] == "Flow.Launcher.OpenUrl"
