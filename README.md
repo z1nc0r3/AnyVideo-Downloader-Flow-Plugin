@@ -1,4 +1,4 @@
-# AnyVideo Downloader v2.6.0 - [2026-August-15]  🔻
+# AnyVideo Downloader v2.6.1 - [2026-December-31]  🔻
 
 
 ![](https://github.com/user-attachments/assets/18a6cff4-ee86-4322-a72d-c6a02628503a)
@@ -16,6 +16,9 @@
 - Added video trimming support. Add start and end times after a URL to download only the part you need.
 - Trimming is optional and disabled by default. You can enable `Download then trim` or `Native section download` from plugin settings.
 - Download reliability was improved by retrying the selected video format with yt-dlp's best available video fallback when needed.
+- Fixed crashes when Flow Launcher starts the plugin from a protected folder or when the install path contains an apostrophe.
+- If plugin files are missing after an install, the plugin now asks you to reinstall it instead of crashing.
+- Download folder and cookies file paths now work when pasted with quotes around them.
 
 
 ## Features 🪄
