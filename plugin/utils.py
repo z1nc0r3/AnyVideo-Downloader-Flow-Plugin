@@ -56,6 +56,8 @@ def as_bool(value, default=False) -> bool:
 
 def normalize_path(path: str) -> str:
     """Expand environment variables and user markers in a filesystem path."""
+    # Windows' "Copy as path" wraps the path in double quotes.
+    path = (path or "").strip().strip('"').strip()
     if not path:
         return ""
     return os.path.abspath(os.path.expanduser(os.path.expandvars(path)))

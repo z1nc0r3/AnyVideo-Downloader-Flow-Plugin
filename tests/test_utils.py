@@ -40,6 +40,14 @@ class TestNormalizePath:
         assert utils.normalize_path("cookies.txt").endswith("cookies.txt")
         assert utils.os.path.isabs(utils.normalize_path("cookies.txt"))
 
+    def test_strips_quotes_and_spaces_around_path(self, tmp_path):
+        folder = str(tmp_path / "My Videos")
+        assert utils.normalize_path(f'"{folder}"') == folder
+        assert utils.normalize_path(f'  "{folder}" ') == folder
+
+    def test_only_quotes_returns_empty(self):
+        assert utils.normalize_path('""') == ""
+
 
 # ---------------------------------------------------------------------------
 # is_valid_url
